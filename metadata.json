@@ -1,0 +1,6 @@
+{
+  "name": "ULTIMATE OFFICE",
+  "description": "Enterprise Productivity Suite by MS TECHNOLOGIES featuring Excel-like spreadsheets, Word document editor, relational database management, accounting & financial ledger, PDF export, AI Assistant, and bilingual Urdu/English support.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

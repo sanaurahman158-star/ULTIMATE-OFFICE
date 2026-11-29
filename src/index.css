@@ -1,0 +1,144 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --uo-canvas: #050507;
+    --uo-surface: #0c0c10;
+    --uo-surface-elevated: #131319;
+    --uo-border: rgba(255, 255, 255, 0.08);
+    --uo-border-red: rgba(220, 38, 38, 0.35);
+    --uo-crimson: #dc2626;
+    --uo-dark-red: #7f1d1d;
+    --uo-neon-red: #ef4444;
+  }
+
+  html {
+    background-color: #050507;
+    color: #f4f4f5;
+    color-scheme: dark;
+  }
+
+  body {
+    font-family: 'DM Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: #050507;
+    color: #f4f4f5;
+    overflow-x: hidden;
+  }
+
+  [dir="rtl"] {
+    font-family: 'Noto Nastaliq Urdu', 'DM Sans', system-ui, sans-serif;
+  }
+
+  /* Sleek Dark Crimson Scrollbars */
+  ::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #09090d;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #27272f;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #b91c1c;
+  }
+}
+
+.font-display {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+.font-urdu {
+  font-family: 'Noto Nastaliq Urdu', 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+.font-mono-tabular {
+  font-family: 'JetBrains Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* AI Premium Red Neon & Dark Obsidian Utilities */
+.uo-card {
+  background: linear-gradient(165deg, rgba(18, 18, 24, 0.96) 0%, rgba(10, 10, 14, 0.98) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.uo-card:hover {
+  border-color: rgba(239, 68, 68, 0.42);
+  box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.85),
+              0 0 22px -6px rgba(220, 38, 38, 0.28);
+}
+
+.uo-card-interactive:hover {
+  transform: translateY(-2px);
+}
+
+.uo-neon-glow {
+  box-shadow: 0 0 24px -4px rgba(220, 38, 38, 0.45),
+              0 0 8px -1px rgba(239, 68, 68, 0.25);
+}
+
+.uo-neon-text {
+  text-shadow: 0 0 14px rgba(239, 68, 68, 0.55);
+}
+
+.uo-hero-mesh {
+  background-color: #09090d;
+  background-image:
+    radial-gradient(ellipse 70% 80% at 88% 15%, rgba(185, 28, 28, 0.28) 0%, transparent 65%),
+    radial-gradient(ellipse 50% 60% at 10% 90%, rgba(127, 29, 29, 0.18) 0%, transparent 65%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+}
+
+@keyframes uoFadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.uo-animate-in {
+  animation: uoFadeSlideUp 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .uo-animate-in,
+  .uo-card,
+  .uo-card-interactive {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* Print styling for pristine PDF generation and printing */
+@media print {
+  html, body {
+    background: white !important;
+    color: black !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .print-page {
+    box-shadow: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+  }
+}

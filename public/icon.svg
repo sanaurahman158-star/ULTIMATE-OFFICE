@@ -1,0 +1,74 @@
+<svg viewBox="0 0 512 512" width="512" height="512" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Obsidian Radial Gradient -->
+    <radialGradient id="pwaDarkBg" cx="35%" cy="30%" r="75%">
+      <stop offset="0%" stopColor="#27272a" />
+      <stop offset="45%" stopColor="#18181b" />
+      <stop offset="100%" stopColor="#09090b" />
+    </radialGradient>
+
+    <!-- Crimson Red Gradient -->
+    <linearGradient id="pwaRedGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stopColor="#ff4d4d" />
+      <stop offset="50%" stopColor="#dc2626" />
+      <stop offset="100%" stopColor="#991b1b" />
+    </linearGradient>
+
+    <!-- Tech Silver Gradient -->
+    <linearGradient id="pwaSilverGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stopColor="#ffffff" />
+      <stop offset="70%" stopColor="#e2e8f0" />
+      <stop offset="100%" stopColor="#94a3b8" />
+    </linearGradient>
+
+    <!-- Red Glow Filter -->
+    <filter id="pwaGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Squircle Base -->
+  <rect x="24" y="24" width="464" height="464" rx="112" fill="url(#pwaDarkBg)" stroke="#3f3f46" stroke-width="8" />
+
+  <!-- Outer Tech Circuit Accent -->
+  <rect x="36" y="36" width="440" height="440" rx="100" fill="none" stroke="url(#pwaRedGrad)" stroke-width="6" stroke-opacity="0.45" />
+
+  <!-- AI Circuit Traces -->
+  <g opacity="0.85">
+    <!-- Top-left branch -->
+    <path d="M 80 160 L 130 160 L 160 130 L 210 130" fill="none" stroke="#71717a" stroke-width="6" stroke-linecap="round" />
+    <circle cx="80" cy="160" r="10" fill="#ef4444" />
+    <circle cx="210" cy="130" r="8" fill="#ef4444" />
+
+    <!-- Bottom-right branch -->
+    <path d="M 432 352 L 382 352 L 352 382 L 302 382" fill="none" stroke="#71717a" stroke-width="6" stroke-linecap="round" />
+    <circle cx="432" cy="352" r="10" fill="#ef4444" />
+    <circle cx="302" cy="382" r="8" fill="#ef4444" />
+  </g>
+
+  <!-- Monogram: "U" (Crisp Silver/White) -->
+  <path d="M 136 160 L 188 160 L 188 280 C 188 312 210 330 240 330 C 270 330 292 312 292 280 L 292 160 L 344 160 L 344 284 C 344 346 296 380 240 380 C 184 380 136 346 136 284 Z" fill="url(#pwaSilverGrad)" />
+
+  <!-- Monogram: "O" Intersected with AI Circuit Neural Node (Crimson Red) -->
+  <g filter="url(#pwaGlow)">
+    <path d="M 292 170 C 330 170 384 200 384 256 C 384 312 330 344 292 344" fill="none" stroke="url(#pwaRedGrad)" stroke-width="34" stroke-linecap="round" />
+
+    <!-- Center AI Circuit Diamond Core -->
+    <polygon points="292,230 318,256 292,282 266,256" fill="#ffffff" />
+
+    <!-- Connecting AI bus lines -->
+    <line x1="292" y1="196" x2="292" y2="222" stroke="#ff4d4d" stroke-width="10" stroke-linecap="round" />
+    <line x1="292" y1="290" x2="292" y2="316" stroke="#ff4d4d" stroke-width="10" stroke-linecap="round" />
+    <line x1="232" y1="256" x2="258" y2="256" stroke="#ff4d4d" stroke-width="10" stroke-linecap="round" />
+    <line x1="326" y1="256" x2="352" y2="256" stroke="#ff4d4d" stroke-width="10" stroke-linecap="round" />
+  </g>
+
+  <!-- Micro-badge: MS TECH -->
+  <g transform="translate(256, 424)">
+    <rect x="-76" y="-28" width="152" height="46" rx="16" fill="#18181b" stroke="#3f3f46" stroke-width="4" />
+    <text x="0" y="5" fill="#fca5a5" font-size="26" font-family="system-ui, -apple-system, sans-serif" font-weight="900" letter-spacing="3" text-anchor="middle">
+      MS TECH
+    </text>
+  </g>
+</svg>
